@@ -1,0 +1,44 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String   @unique
+  password  String
+  role      Role     @default(CUSTOMER)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt
+  orders Order[]
+  
+}
+
+model Order {
+  id         Int         @id @default(autoincrement())
+  item       String
+  quantity   Int
+  totalPrice Float?
+  shippingAddress String?
+  status     OrderStatus @default(PENDING)
+  createdAt  DateTime    @default(now())
+  customer   User        @relation(fields: [customerId], references: [id])
+  customerId Int
+}
+
+enum Role {
+  CUSTOMER
+  ADMIN
+}
+
+enum OrderStatus {
+  PENDING
+  PROCESSING
+  SHIPPED
+  DELIVERED
+  CANCELLED
+}
