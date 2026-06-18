@@ -1,0 +1,9 @@
+const ALLOWED_ORDER_STATUSES = [
+  "PENDING",
+  "PROCESSING",
+  "SHIPPED",
+  "DELIVERED",
+  "CANCELLED",
+];
+
+module.exports = { ALLOWED_ORDER_STATUSES };

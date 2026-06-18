@@ -3,15 +3,15 @@ const prisma = require("../config/prisma");
 const generateToken = require("../utils/generateToken");
 // RegisterUser Route
 const registerUser = async (req, res) => {
-  try {
     const { name, email, password } = req.body;
-
+  
     if (!name || !email || !password) {
       return res.status(400).json({
         message: "Name, email and password are required",
       });
     }
 
+    try {
     const existingUser = await prisma.user.findUnique({
       where: {
         email: email,
@@ -31,6 +31,7 @@ const registerUser = async (req, res) => {
         name: name,
         email: email,
         password: hashedPassword,
+        role: "CUSTOMER",
       },
     });
 
@@ -51,6 +52,7 @@ const registerUser = async (req, res) => {
       message: "Server error",
       error: error.message,
     });
+    console.log("Error in registerUser controller", error);
   }
 };
 
