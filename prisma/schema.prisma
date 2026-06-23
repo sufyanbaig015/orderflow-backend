@@ -11,24 +11,23 @@ model User {
   name      String
   email     String   @unique
   password  String
-  token     String?  
   role      Role     @default(CUSTOMER)
   createdAt DateTime @default(now())
   updatedAt DateTime @default(now()) @updatedAt
-  orders Order[]
-  
+  token     String?
+  orders    Order[]
 }
 
 model Order {
-  id         Int         @id @default(autoincrement())
-  item       String
-  quantity   Int
-  totalPrice Float?
+  id              Int         @id @default(autoincrement())
+  item            String
+  quantity        Int
+  status          OrderStatus @default(PENDING)
+  createdAt       DateTime    @default(now())
+  customerId      Int
   shippingAddress String?
-  status     OrderStatus @default(PENDING)
-  createdAt  DateTime    @default(now())
-  customer   User        @relation(fields: [customerId], references: [id])
-  customerId Int
+  totalPrice      Float?
+  customer        User        @relation(fields: [customerId], references: [id])
 }
 
 enum Role {
